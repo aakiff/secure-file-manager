@@ -1,104 +1,97 @@
 # Secure File Manager
 
-## Project Scope
+## Project Overview
 
-Secure File Manager is a command-line application for securely encrypting and decrypting files using a user-provided password.
+Secure File Manager is a Python command-line application developed for the Secure Programming course. It provides file encryption, decryption, user authentication, access control, and secure file deletion.
 
-The application will use password-based key derivation and authenticated encryption to protect the confidentiality and integrity of files.
+## Security Features
 
-The project focuses on secure file handling, password and key management, and protection against unauthorized access or modification of encrypted files.
-
-## Planned Features
-
-- Encrypt files using a password.
-- Decrypt previously encrypted files using the correct password.
-- Derive an encryption key from the user's password.
-- Detect unauthorized modification of encrypted files.
-- Handle files and cryptographic keys securely.
-
-## Planned Commands
-
-```bash
-python src/main.py encrypt <file>
-python src/main.py decrypt <file>
-```
+- AES-256-GCM authenticated encryption.
+- Scrypt-based key derivation.
+- User authentication with salted password hashes.
+- SQLite database with parameterized SQL queries.
+- Individual storage directories for users.
+- Input validation and path traversal protection.
+- Command injection prevention.
+- Symbolic and hard link restrictions.
+- Best-effort secure file deletion.
+- Best-effort sensitive memory cleanup.
+- Structured security logging.
+- Generic error messages.
+- Protection against accidental file overwriting.
 
 ## Installation
 
-### Requirements
-
-- Python 3.10 or newer
-- pip
-
-### Setup
-
-1. Clone the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/aakiff/secure-file-manager.git
 cd secure-file-manager
 ```
 
-2. Create a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
-python -m venv .venv
-```
-
-3. Activate the virtual environment.
-
-Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Linux/macOS:
-
-```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-4. Install dependencies:
+Install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Running the Application
+## Usage
+
+Register a new user:
+
+```bash
+python main.py register
+```
+
+Place a file inside the user's directory at `storage/username/`.
 
 Encrypt a file:
 
 ```bash
-python src/main.py encrypt example.txt
+python main.py encrypt example.txt
 ```
 
-Decrypt an encrypted file:
+Decrypt a file:
 
 ```bash
-python src/main.py decrypt example.txt.enc
+python main.py decrypt example.txt.enc
 ```
 
-The application requests a password without displaying it in the terminal.
+Delete a file:
 
-Encrypted files are saved with the `.enc` extension. The original file is not deleted.
+```bash
+python main.py delete example.txt
+```
 
-Decryption requires the correct password. Modified or corrupted encrypted data will fail authentication.
+All file operations require user authentication. Encryption and decryption additionally require a file encryption password. Existing output files are not overwritten.
 
-For safety, the application does not overwrite existing output files.
+## Automated Testing
 
-## Security Features
+Run the test suite:
 
-- AES-256-GCM authenticated encryption
-- Scrypt password-based key derivation
-- Random salt and nonce generation
-- Hidden password input
-- Basic file path validation
-- Detection of incorrect passwords and modified encrypted data
+```bash
+python -m unittest test_main -v
+```
 
-## Current Limitations
+Checkpoint 3 testing results:
 
-- Files are processed entirely in memory.
-- The application is intended as an educational prototype.
-- Original plaintext files are not automatically deleted.
-- Additional security testing and hardening are planned.
+- Total tests: 17
+- Passed: 17
+- Failed: 0
+
+## Security Limitations
+
+Python does not guarantee complete removal of sensitive information from memory. Secure deletion is implemented on a best-effort basis because SSDs and modern file systems may retain physical copies of overwritten data.
+
+User isolation is enforced at the application level and does not replace operating system access controls. The implementation is intended for educational purposes and has not undergone an independent security audit.
+
+## Project Status
+
+Checkpoint 3 implementation and automated testing completed.

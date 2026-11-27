@@ -1,41 +1,53 @@
-# Checkpoint 2 – Progress Report
+# Project Progress — Secure File Manager
 
-## Project: Secure File Manager
+## Checkpoint 1 — Project Planning
 
-### 1. Implemented Features
+- [x] Project topic selection
+- [x] Security requirements
+- [x] Initial system design
+- [x] GitHub repository setup
 
-The core functionality of the Secure File Manager has been implemented in Python.
+## Checkpoint 2 — Core Implementation
 
-The application currently supports:
+- [x] Python command-line interface
+- [x] AES-256-GCM encryption and decryption
+- [x] Scrypt key derivation
+- [x] Initial functional testing
 
-- Command-line interface with `encrypt` and `decrypt` commands.
-- File path and command argument validation.
-- Secure password input using `getpass`.
-- Password-based key derivation using Scrypt.
-- File encryption and decryption using AES-256-GCM.
-- Detection of incorrect passwords and modified encrypted files.
-- Prevention of accidental overwriting of existing output files.
+## Checkpoint 3 — Security Implementation and Testing
 
-### 2. Testing and Results
+- [x] User registration and authentication
+- [x] Salted password hashing
+- [x] Per-user application-level access control
+- [x] Input validation and sanitization
+- [x] Path traversal protection
+- [x] Command injection prevention
+- [x] Symbolic and hard link restrictions
+- [x] Best-effort secure memory management
+- [x] Best-effort secure file deletion
+- [x] Structured security logging
+- [x] Generic error handling
+- [x] Automated security tests
+- [x] Draft project report
+- [x] Source code uploaded to GitHub
 
-The following manual tests were completed successfully:
+## Testing Results
 
-- Encryption of a test text file.
-- Decryption using the correct password.
-- Verification that decrypted content matches the original.
-- Rejection of an incorrect password.
-- Detection of modified encrypted data.
+| Metric | Result |
+|---|---|
+| Total automated tests | 17 |
+| Passed | 17 |
+| Failed | 0 |
 
-### 3. Current Limitations
+Manual testing also confirmed successful registration, encryption, decryption, file deletion, and rejection of incorrect account passwords.
 
-The application currently processes files entirely in memory and is intended as an educational prototype.
+## Known Limitations
 
-Additional security testing, error handling, and improvements are planned.
+- Complete memory erasure cannot be guaranteed in Python.
+- Physical data destruction cannot be guaranteed on SSDs.
+- User isolation is enforced at the application level.
+- No independent security audit has been performed.
 
-### 4. Next Steps
+## Current Status
 
-The next development stage will focus on improving input validation, adding automated tests, and strengthening error handling.
-
-### 5. Repository
-
-https://github.com/aakiff/secure-file-manager
+Checkpoint 3 implementation and testing completed. Draft report prepared.
