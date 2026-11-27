@@ -1,13 +1,10 @@
-# Python cache
+.venv/
 __pycache__/
 *.pyc
-
-# Virtual environment
-.venv/
-venv/
-
-# IDE files
-.vscode/
-
-# Encrypted/decrypted test files
-test_files/
+.DS_Store
+users.db
+users.db-*
+security.log
+storage/
+*.backup
+.env
