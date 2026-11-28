@@ -5,6 +5,7 @@ import os
 import re
 import stat
 import logging
+import uuid
 from pathlib import Path
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -18,14 +19,33 @@ BASE_DIR = Path(__file__).resolve().parent
 STORAGE_DIR = BASE_DIR / "storage"
 MAX_FILE_SIZE = 50 * 1024 * 1024
 
+SESSION_ID = uuid.uuid4().hex
+
 logging.basicConfig(
     filename=BASE_DIR / "security.log",
     level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s"
+    format=(
+        "%(asctime)s | %(levelname)s | "
+        f"session={SESSION_ID} | source=local-cli | "
+        "%(message)s"
+    )
 )
 
 logger = logging.getLogger("SecureFileManager")
+class OutcomeFilter(logging.Filter):
+    def filter(self, record):
+        if record.levelno >= logging.WARNING:
+            outcome = "failure"
+        else:
+            outcome = "success"
 
+        record.msg = record.getMessage() + f" | outcome={outcome}"
+        record.args = ()
+
+        return True
+
+
+logger.addFilter(OutcomeFilter())
 
 def wipe_buffer(buffer):
     if isinstance(buffer, bytearray):
